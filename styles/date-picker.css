@@ -124,3 +124,7 @@
         }
     }
 }
+
+.c-date-picker__wrapper {
+    position: relative;
+}

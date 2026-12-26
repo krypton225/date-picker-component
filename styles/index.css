@@ -29,8 +29,6 @@ body {
     border-radius: 0.625rem;
     border: 1px solid rgb(63, 63, 63);
 
-    position: relative;
-
     display: flex;
     justify-content: center;
     align-items: center;
