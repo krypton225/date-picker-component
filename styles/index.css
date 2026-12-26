@@ -1,0 +1,70 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-block-size: 100dvh;
+    display: grid;
+    place-items: center;
+
+    font-family: sans-serif;
+
+    background-color: #212121;
+    color: #fff;
+}
+
+.content {
+    inline-size: fit-content;
+    block-size: 2.5rem;
+
+    padding-block: 0;
+    padding-inline: 0.9375rem;
+
+    border-radius: 0.625rem;
+    border: 1px solid rgb(63, 63, 63);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #2d2d2d;
+
+    &:focus-within {
+        border: 1px solid rgb(110, 110, 110);
+    }
+}
+
+.c-input {
+    inline-size: 12.5rem;
+    block-size: 100%;
+
+    border: none;
+    outline: none;
+
+    background-color: transparent;
+    color: #fff;
+}
+
+.c-button {
+    inline-size: fit-content;
+    block-size: 100%;
+
+    outline: none;
+    border: none;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: transparent;
+
+    cursor: pointer;
+
+    .calendar-icon {
+        block-size: 1.125rem;
+    }
+}
