@@ -323,6 +323,10 @@ const DatePicker = (function () {
         }
     }
 
+    class UICompositor {
+        constructor() { }
+    }
+
     class Core {
 
     }
