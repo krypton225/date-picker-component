@@ -52,6 +52,8 @@ const DatePicker = (function () {
 
             return html;
         }
+
+        static #getBestPositionToDraw() { }
     }
 
     class UIGenerator {
