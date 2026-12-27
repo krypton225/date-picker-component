@@ -57,7 +57,7 @@ const DatePicker = (function () {
     }
 
     class UIGenerator {
-        #CLASSES = {
+        static #CLASSES = {
             HEADER: `c-date-picker__header`,
             BODY: `c-date-picker__body`,
             ARROW: `c-date-picker__arrow`,
@@ -76,17 +76,17 @@ const DatePicker = (function () {
             DAY_BUTTON: `c-date-picker__day-button`,
         };
 
-        #STATIC_TEXT = {
+        static  #STATIC_TEXT = {
             PREVIOUS_MONTH: `Get previous month`,
             NEXT_MONTH: `Get next month`,
             IS_A_NEW_MONTH: `Get a new month`,
         };
 
-        #ELEMENT_TYPE = {
+        static  #ELEMENT_TYPE = {
             BUTTON: `button`,
         };
 
-        #DAY_NAME_ARRAY = [
+        static  #DAY_NAME_ARRAY = [
             `Sun`,
             `Mon`,
             `Tue`,
@@ -107,21 +107,21 @@ const DatePicker = (function () {
         }
 
         #init() {
-            const container = this.#createContainer();
+            const container = this.createContainer();
 
-            const header = this.#createHeader();
-            const body = this.#createBody();
+            const header = this.createHeader();
+            const body = this.createBody();
 
-            const table = this.#createTable();
+            const table = this.createTable();
 
-            const tableHeader = this.#createTableHeader();
-            let tableHeaderRow = this.#createTableHeaderRow();
+            const tableHeader = this.createTableHeader();
+            let tableHeaderRow = this.createTableHeaderRow();
 
-            const tableBody = this.#createTableBody();
+            const tableBody = this.createTableBody();
 
-            for (let i = 0; i < this.#DAY_NAME_ARRAY.length; i++) {
-                const row = this.#createTableHeaderHead();
-                row.textContent = this.#DAY_NAME_ARRAY[i];
+            for (let i = 0; i < this.DAY_NAME_ARRAY.length; i++) {
+                const row = this.createTableHeaderHead();
+                row.textContent = this.DAY_NAME_ARRAY[i];
 
                 tableHeaderRow.append(row);
             }
@@ -137,7 +137,7 @@ const DatePicker = (function () {
             return container;
         }
 
-        #createContainer() {
+        static createContainer() {
             const container = UIOperation.createElement({
                 element: `div`,
                 className: `c-date-picker`,
@@ -147,7 +147,7 @@ const DatePicker = (function () {
             return container;
         }
 
-        #createHeader() {
+        static createHeader() {
             const header = UIOperation.createElement(
                 {
                     element: `div`,
@@ -159,7 +159,7 @@ const DatePicker = (function () {
             return header;
         }
 
-        #createPreviousButton() {
+        static createPreviousButton() {
             const button = UIOperation.createElement(
                 {
                     element: `button`,
@@ -172,7 +172,7 @@ const DatePicker = (function () {
             return button;
         }
 
-        #createMonthAndYear() {
+        static createMonthAndYear() {
             const monthAndYear = UIOperation.createElement(
                 {
                     element: `div`,
@@ -184,7 +184,7 @@ const DatePicker = (function () {
             return monthAndYear;
         }
 
-        #createCurrentMonth() {
+        static createCurrentMonth() {
             const currentMonth = UIOperation.createElement(
                 {
                     element: `span`,
@@ -196,7 +196,7 @@ const DatePicker = (function () {
             return currentMonth;
         }
 
-        #createCurrentYear() {
+        static createCurrentYear() {
             const currentYear = UIOperation.createElement(
                 {
                     element: `span`,
@@ -208,7 +208,7 @@ const DatePicker = (function () {
             return currentYear;
         }
 
-        #createNextButton() {
+        static createNextButton() {
             const button = UIOperation.createElement(
                 {
                     element: `button`,
@@ -221,7 +221,7 @@ const DatePicker = (function () {
             return button;
         }
 
-        #createBody() {
+        static createBody() {
             const body = UIOperation.createElement({
                 element: `div`,
                 className: `c-date-picker__body`,
@@ -231,7 +231,7 @@ const DatePicker = (function () {
             return body;
         }
 
-        #createTable() {
+        static createTable() {
             const table = UIOperation.createElement({
                 element: `table`,
                 className: `c-date-picker__table`,
@@ -241,7 +241,7 @@ const DatePicker = (function () {
             return table;
         }
 
-        #createTableHeader() {
+        static createTableHeader() {
             const tableHeader = UIOperation.createElement({
                 element: `thead`,
                 className: `c-date-picker__table-header`,
@@ -251,7 +251,7 @@ const DatePicker = (function () {
             return tableHeader;
         }
 
-        #createTableHeaderRow() {
+        static createTableHeaderRow() {
             const row = UIOperation.createElement({
                 element: `tr`,
                 className: `c-date-picker__table-header-row`,
@@ -261,7 +261,7 @@ const DatePicker = (function () {
             return row;
         }
 
-        #createTableHeaderHead() {
+        static createTableHeaderHead() {
             const data = UIOperation.createElement({
                 element: `th`,
                 className: `c-date-picker__day-name`,
@@ -271,7 +271,7 @@ const DatePicker = (function () {
             return data;
         }
 
-        #createTableBody() {
+        static createTableBody() {
             const tableBody = UIOperation.createElement({
                 element: `tbody`,
                 className: `c-date-picker__table-body`,
@@ -281,7 +281,7 @@ const DatePicker = (function () {
             return tableBody;
         }
 
-        #createTableBodyRow() {
+        static createTableBodyRow() {
             const row = UIOperation.createElement({
                 element: `tr`,
                 className: `c-date-picker__table-body-row`,
@@ -291,7 +291,7 @@ const DatePicker = (function () {
             return row;
         }
 
-        #createTableBodyRowData() {
+        static createTableBodyRowData() {
             const data = UIOperation.createElement({
                 element: `td`,
                 className: `c-date-picker__day-num`,
@@ -301,7 +301,7 @@ const DatePicker = (function () {
             return data;
         }
 
-        #createTableBodyRowDataButton(id) {
+        static createTableBodyRowDataButton(id) {
             const data = UIOperation.createElement({
                 element: `button`,
                 className: `c-date-picker__day-button`,
