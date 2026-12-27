@@ -76,17 +76,17 @@ const DatePicker = (function () {
             DAY_BUTTON: `c-date-picker__day-button`,
         };
 
-        static  #STATIC_TEXT = {
+        static #STATIC_TEXT = {
             PREVIOUS_MONTH: `Get previous month`,
             NEXT_MONTH: `Get next month`,
             IS_A_NEW_MONTH: `Get a new month`,
         };
 
-        static  #ELEMENT_TYPE = {
+        static #ELEMENT_TYPE = {
             BUTTON: `button`,
         };
 
-        static  #DAY_NAME_ARRAY = [
+        static #DAY_NAME_ARRAY = [
             `Sun`,
             `Mon`,
             `Tue`,
