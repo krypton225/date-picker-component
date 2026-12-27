@@ -137,8 +137,6 @@ const DatePicker = (function () {
             return container;
         }
 
-        #getBestPositionToDraw() { }
-
         #createElement(params) {
             const { element, className, id, ariaLabel } = params;
 
