@@ -262,6 +262,37 @@ const DatePicker = (function () {
 
             return tableBody;
         }
+
+        #createTableBodyRow() {
+            const row = this.#createElement({
+                element: `tr`,
+                className: `c-date-picker__table-body-row`,
+                id: `${this.currentGeneratedId}-table-row`,
+            });
+
+            return row;
+        }
+
+        #createTableBodyRowData() {
+            const data = this.#createElement({
+                element: `td`,
+                className: `c-date-picker__day-num`,
+                id: `${this.currentGeneratedId}-table-day-num`,
+            });
+
+            return data;
+        }
+
+        #createTableBodyRowDataButton(id) {
+            const data = this.#createElement({
+                element: `button`,
+                className: `c-date-picker__day-button`,
+                id: `${id}-day-button`,
+                ariaLabel: `${this.currentGeneratedId}-day-button`,
+            });
+
+            return data;
+        }
     }
 
     class Core {
