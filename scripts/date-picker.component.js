@@ -249,8 +249,80 @@ const DatePicker = (function () {
     }
 
     class UICompositor {
-        constructor() { }
+        constructor(params) {
+            this.clickableIconId = params.clickableIconId;
+            this.parentId = params.parentId;
+            this.inputId = params.inputId;
+
+            this.uiGeneratorObj = new UIGenerator();
+        }
+
+        init() {
+            const container = this.uiGeneratorObj.createContainer();
+
+            const header = this.#initHeader();
+            const body = this.uiGeneratorObj.createBody();
+            const table = this.#initTable();
+
+            body.append(table);
+
+            container.append(header, body);
+
+            return container;
+        }
+
+        #initHeader() {
+            const header = this.uiGeneratorObj.createHeader();
+            const prevButton = this.uiGeneratorObj.createPreviousButton();
+            const monthAndYearContainer = this.uiGeneratorObj.createMonthAndYear();
+            const currentMonth = this.uiGeneratorObj.createCurrentMonth();
+            const currentYear = this.uiGeneratorObj.createCurrentYear();
+            const nextButton = this.uiGeneratorObj.createNextButton();
+
+            monthAndYearContainer.append(
+                currentMonth,
+                currentYear,
+            );
+
+            header.append(
+                prevButton,
+                monthAndYearContainer,
+                nextButton,
+            );
+
+            return header;
+        }
+
+        #initTable() {
+            const table = this.uiGeneratorObj.createTable();
+
+            const tableHeader = this.uiGeneratorObj.createTableHeader();
+            const tableHeaderRow = this.uiGeneratorObj.createTableHeaderRow();
+
+            const tableBody = this.uiGeneratorObj.createTableBody();
+
+            for (let i = 0; i < this.uiGeneratorObj.DAY_NAME_ARRAY.length; i++) {
+                const row = this.uiGeneratorObj.createTableHeaderHead();
+                row.textContent = this.uiGeneratorObj.DAY_NAME_ARRAY[i];
+
+                tableHeaderRow.append(row);
+            }
+
+            tableHeader.append(tableHeaderRow);
+
+            table.append(tableHeader, tableBody);
+
+            return table;
+        }
     }
+
+    const x = new UICompositor({
+        clickableIconId: `icon`,
+        parentId: `parent`,
+        inputId: `input`,
+    });
+
+    console.log(x.init());
 
     class Core {
 
