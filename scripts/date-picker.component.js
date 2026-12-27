@@ -28,7 +28,7 @@ const DatePicker = (function () {
         }
     }
 
-    class UIBuilder {
+    class UIGenerator {
         #CLASSES = {
             HEADER: `c-date-picker__header`,
             BODY: `c-date-picker__body`,
