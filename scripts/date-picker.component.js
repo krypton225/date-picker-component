@@ -28,6 +28,32 @@ const DatePicker = (function () {
         }
     }
 
+    class UIOperation {
+        static #ELEMENT_TYPE = {
+            BUTTON: `button`,
+        };
+
+        static createElement(params) {
+            const { element, className, id, ariaLabel } = params;
+
+            if (element instanceof HTMLUnknownElement) {
+                throw new TypeError(`${element} is unknown HTML element.`);
+            }
+
+            const html = document.createElement(element);
+
+            html.id = id ?? ``;
+            html.className = className;
+
+            if (html instanceof HTMLButtonElement) {
+                html.type = this.#ELEMENT_TYPE.BUTTON;
+                html.ariaLabel = ariaLabel;
+            }
+
+            return html;
+        }
+    }
+
     class UIGenerator {
         #CLASSES = {
             HEADER: `c-date-picker__header`,
