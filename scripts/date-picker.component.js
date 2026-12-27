@@ -137,28 +137,8 @@ const DatePicker = (function () {
             return container;
         }
 
-        #createElement(params) {
-            const { element, className, id, ariaLabel } = params;
-
-            if (element instanceof HTMLUnknownElement) {
-                throw new TypeError(`${element} is unknown HTML element.`);
-            }
-
-            const html = document.createElement(element);
-
-            html.id = id ?? ``;
-            html.className = className;
-
-            if (html instanceof HTMLButtonElement) {
-                html.type = this.#ELEMENT_TYPE.BUTTON;
-                html.ariaLabel = ariaLabel;
-            }
-
-            return html;
-        }
-
         #createContainer() {
-            const container = this.#createElement({
+            const container = UIOperation.createElement({
                 element: `div`,
                 className: `c-date-picker`,
                 id: `${this.currentGeneratedId}-container`,
@@ -168,7 +148,7 @@ const DatePicker = (function () {
         }
 
         #createHeader() {
-            const container = this.#createElement(
+            const header = UIOperation.createElement(
                 {
                     element: `div`,
                     className: this.#CLASSES.HEADER,
@@ -230,7 +210,7 @@ const DatePicker = (function () {
         }
 
         #createBody() {
-            const body = this.#createElement({
+            const body = UIOperation.createElement({
                 element: `div`,
                 className: `c-date-picker__body`,
                 id: `${this.currentGeneratedId}-body`,
@@ -240,7 +220,7 @@ const DatePicker = (function () {
         }
 
         #createTable() {
-            const table = this.#createElement({
+            const table = UIOperation.createElement({
                 element: `table`,
                 className: `c-date-picker__table`,
                 id: `${this.currentGeneratedId}-table`,
@@ -250,7 +230,7 @@ const DatePicker = (function () {
         }
 
         #createTableHeader() {
-            const tableHeader = this.#createElement({
+            const tableHeader = UIOperation.createElement({
                 element: `thead`,
                 className: `c-date-picker__table-header`,
                 id: `${this.currentGeneratedId}-table-header`,
@@ -260,7 +240,7 @@ const DatePicker = (function () {
         }
 
         #createTableHeaderRow() {
-            const row = this.#createElement({
+            const row = UIOperation.createElement({
                 element: `tr`,
                 className: `c-date-picker__table-header-row`,
                 id: `${this.currentGeneratedId}-table-header-row`,
@@ -270,7 +250,7 @@ const DatePicker = (function () {
         }
 
         #createTableHeaderHead() {
-            const data = this.#createElement({
+            const data = UIOperation.createElement({
                 element: `th`,
                 className: `c-date-picker__day-name`,
                 id: `${this.currentGeneratedId}-table-day-name`,
@@ -280,7 +260,7 @@ const DatePicker = (function () {
         }
 
         #createTableBody() {
-            const tableBody = this.#createElement({
+            const tableBody = UIOperation.createElement({
                 element: `tbody`,
                 className: `c-date-picker__table-body`,
                 id: `${this.currentGeneratedId}-table-body`,
@@ -290,7 +270,7 @@ const DatePicker = (function () {
         }
 
         #createTableBodyRow() {
-            const row = this.#createElement({
+            const row = UIOperation.createElement({
                 element: `tr`,
                 className: `c-date-picker__table-body-row`,
                 id: `${this.currentGeneratedId}-table-row`,
@@ -300,7 +280,7 @@ const DatePicker = (function () {
         }
 
         #createTableBodyRowData() {
-            const data = this.#createElement({
+            const data = UIOperation.createElement({
                 element: `td`,
                 className: `c-date-picker__day-num`,
                 id: `${this.currentGeneratedId}-table-day-num`,
@@ -310,7 +290,7 @@ const DatePicker = (function () {
         }
 
         #createTableBodyRowDataButton(id) {
-            const data = this.#createElement({
+            const data = UIOperation.createElement({
                 element: `button`,
                 className: `c-date-picker__day-button`,
                 id: `${id}-day-button`,
