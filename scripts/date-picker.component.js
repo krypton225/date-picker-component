@@ -156,7 +156,11 @@ const DatePicker = (function () {
                 }
             );
 
-            const previousArrowButton = this.#createElement(
+            return header;
+        }
+
+        #createPreviousButton() {
+            const button = UIOperation.createElement(
                 {
                     element: `button`,
                     className: this.#CLASSES.IS_PREVIOUS,
@@ -165,7 +169,11 @@ const DatePicker = (function () {
                 }
             );
 
-            const monthAndYear = this.#createElement(
+            return button;
+        }
+
+        #createMonthAndYear() {
+            const monthAndYear = UIOperation.createElement(
                 {
                     element: `div`,
                     className: this.#CLASSES.IS_PREVIOUS,
@@ -173,7 +181,11 @@ const DatePicker = (function () {
                 }
             );
 
-            const currentMonth = this.#createElement(
+            return monthAndYear;
+        }
+
+        #createCurrentMonth() {
+            const currentMonth = UIOperation.createElement(
                 {
                     element: `span`,
                     className: this.#CLASSES.CURRENT_MONTH,
@@ -181,7 +193,11 @@ const DatePicker = (function () {
                 }
             );
 
-            const currentYear = this.#createElement(
+            return currentMonth;
+        }
+
+        #createCurrentYear() {
+            const currentYear = UIOperation.createElement(
                 {
                     element: `span`,
                     className: this.#CLASSES.CURRENT_YEAR,
@@ -189,7 +205,11 @@ const DatePicker = (function () {
                 }
             );
 
-            const nextArrowButton = this.#createElement(
+            return currentYear;
+        }
+
+        #createNextButton() {
+            const button = UIOperation.createElement(
                 {
                     element: `button`,
                     className: this.#CLASSES.IS_PREVIOUS,
@@ -198,15 +218,7 @@ const DatePicker = (function () {
                 }
             );
 
-            monthAndYear.append(currentMonth, currentYear);
-
-            container.append(
-                previousArrowButton,
-                monthAndYear,
-                nextArrowButton,
-            );
-
-            return container;
+            return button;
         }
 
         #createBody() {
