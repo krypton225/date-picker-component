@@ -172,12 +172,13 @@ const DatePicker = (function () {
             return data;
         }
 
-        createTableBodyRowDataButton(id) {
+        createTableBodyRowDataButton(text) {
             const data = UIOperation.createElement({
                 element: `button`,
                 className: RESOURCE.CLASS_NAME.DAY_BUTTON,
-                id: `${id}-day-button`,
-                ariaLabel: `${this.currentGeneratedId}-day-button`,
+                // id: `${id}-day-button`,
+                ariaLabel: RESOURCE.CLICK_TO_SELECT,
+                text,
             });
 
             return data;
@@ -185,6 +186,9 @@ const DatePicker = (function () {
     }
 
     class UICompositor {
+        static #currentYear = new Date().getFullYear();
+        static #currentMonth = new Date().getMonth();
+
         constructor() {
             this.uiGeneratorObj = new UIGenerator();
         }
@@ -232,11 +236,17 @@ const DatePicker = (function () {
 
         #initTable() {
             const table = this.uiGeneratorObj.createTable();
+            const tableHeader = this.#initTableHeader();
+            const tableBody = this.#initTableBody();
 
+            table.append(tableHeader, tableBody);
+
+            return table;
+        }
+
+        #initTableHeader() {
             const tableHeader = this.uiGeneratorObj.createTableHeader();
             const tableHeaderRow = this.uiGeneratorObj.createTableHeaderRow();
-
-            const tableBody = this.uiGeneratorObj.createTableBody();
 
             for (let i = 0; i < RESOURCE.DAYS.length; i++) {
                 const row = this.uiGeneratorObj.createTableHeaderHead();
@@ -247,9 +257,42 @@ const DatePicker = (function () {
 
             tableHeader.append(tableHeaderRow);
 
-            table.append(tableHeader, tableBody);
+            return tableHeader;
+        }
 
-            return table;
+        #initTableBody() {
+            const MAX_ROWS = 5;
+            const MAX_DAYS_LENGTH = RESOURCE.DAYS.length;
+            const CELLS = UIOperation.getCells(UICompositor.#currentYear, UICompositor.#currentMonth);
+
+            const uiGeneratorObj = new UIGenerator();
+            const tableBody = uiGeneratorObj.createTableBody();
+
+            let currentState = 0;
+            for (let i = 0; i < MAX_ROWS; i++) {
+                const row = uiGeneratorObj.createTableBodyRow();
+
+                let data;
+
+                for (let j = 0; j < MAX_DAYS_LENGTH; j++) {
+                    data = uiGeneratorObj.createTableBodyRowData();
+
+                    if (CELLS[currentState]) {
+                        const button = uiGeneratorObj.createTableBodyRowDataButton(CELLS[currentState]);
+
+                        data.append(button);
+                    }
+
+                    row.append(data);
+
+                    currentState++;
+                }
+
+
+                tableBody.append(row);
+            }
+
+            return tableBody;
         }
     }
 
@@ -298,6 +341,28 @@ const DatePicker = (function () {
 
             button.insertAdjacentElement(`afterend`, container);
         }
+
+        static getCells(year, month) {
+            const cells = [];
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const countDaysInMonth = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 0, day = 1; i < countDaysInMonth + firstDay; i++) {
+                if (i < firstDay) {
+                    cells.push(null);
+                } else {
+                    cells.push(day);
+                    day++;
+                }
+            }
+
+            return cells;
+        }
+
+        static #getPrevMonth() { }
+
+        static #getNextMonth() { }
 
         static #getBestPositionToDraw() { }
     }
