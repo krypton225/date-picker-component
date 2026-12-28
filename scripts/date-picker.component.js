@@ -276,9 +276,11 @@ const DatePicker = (function () {
         }
 
         static injectToDOM(params) {
-            const { parentId, clickableButtonId, inputId } = params;
+            const { parentId, buttonId, inputId } = params;
 
             const parent = document.getElementById(parentId);
+            const button = document.getElementById(buttonId);
+            const input = document.getElementById(inputId);
 
             if (!parent) {
                 return;
@@ -294,7 +296,7 @@ const DatePicker = (function () {
 
             parent.classList.add(RESOURCE.CLASS_NAME.WRAPPER);
 
-            document.getElementById(clickableButtonId).insertAdjacentElement(`afterend`, container);
+            button.insertAdjacentElement(`afterend`, container);
         }
 
         static #getBestPositionToDraw() { }
