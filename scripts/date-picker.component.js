@@ -316,6 +316,8 @@ const DatePicker = (function () {
         static CLASSES = {
             DATE_PICKER: `c-date-picker`,
             WRAPPER: `c-date-picker__wrapper`,
+            HIDE: `js-hide`,
+            SHOW: `js-show`,
         };
 
         static ELEMENT_TYPE = {
@@ -372,9 +374,9 @@ const DatePicker = (function () {
         static #getBestPositionToDraw() { }
     }
 
-    class Core {
-
-    }
+    return {
+        init: UIOperation.injectToDOM,
+    };
 })();
 
 export default DatePicker;
