@@ -36,7 +36,7 @@ const RESOURCE = {
         `Sun`,
         `Mon`,
         `Tue`,
-        `Wes`,
+        `Wed`,
         `Thu`,
         `Fri`,
         `Sat`,
