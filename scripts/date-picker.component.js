@@ -314,6 +314,7 @@ const DatePicker = (function () {
 
     class UIOperation {
         static CLASSES = {
+            DATE_PICKER: `c-date-picker`,
             WRAPPER: `c-date-picker__wrapper`,
         };
 
@@ -345,6 +346,16 @@ const DatePicker = (function () {
         static injectToDOM(params) {
             const { parentID, clickableButtonId, } = params;
 
+            const parent = document.getElementById(parentID);
+
+            if (!parent) {
+                return;
+            }
+
+            if (parent.querySelector(`.${UIOperation.CLASSES.DATE_PICKER}`)) {
+                return;
+            }
+
             const compositor = new UICompositor({
                 parentId: parentID,
                 clickableIconId: clickableButtonId,
@@ -353,13 +364,9 @@ const DatePicker = (function () {
 
             const container = compositor.init();
 
-            const parent = document.getElementById(parentID);
+            parent.classList.add(UIOperation.CLASSES.WRAPPER);
 
-            if (parent) {
-                parent.classList.add(`c-date-picker__wrapper`);
-
-                document.getElementById(clickableButtonId).insertAdjacentElement(`afterend`, container);
-            }
+            document.getElementById(clickableButtonId).insertAdjacentElement(`afterend`, container);
         }
 
         static #getBestPositionToDraw() { }
