@@ -1,65 +1,65 @@
 import { ID } from "./id-generator.js";
 
 const DatePicker = (function () {
-    const CLASSES = {
-        HEADER: `c-date-picker__header`,
-        BODY: `c-date-picker__body`,
-        ARROW: `c-date-picker__arrow`,
-        IS_PREVIOUS: `is-previous`,
-        IS_NEXT: `is-next`,
-        MONTH_AND_YEAR: `c-date-picker__month-and-year`,
-        CURRENT_MONTH: `c-date-picker__current-month`,
-        CURRENT_YEAR: `c-date-picker__current-year`,
-        TABLE: `c-date-picker__table`,
-        TABLE_HEADER: `c-date-picker__table-header`,
-        TABLE_HEADER_ROW: `c-date-picker__table-header-row`,
-        DAY_NAME: `c-date-picker__day-name`,
-        TABLE_BODY: `c-date-picker__table-body`,
-        TABLE_BODY_ROW: `c-date-picker__table-body-row`,
-        DAY_NUM: `c-date-picker__day-num`,
-        DAY_BUTTON: `c-date-picker__day-button`,
-        DATE_PICKER: `c-date-picker`,
-        WRAPPER: `c-date-picker__wrapper`,
-        HIDE: `js-hide`,
-        SHOW: `js-show`,
-    };
-
-    const STATIC_TEXT = {
+    const RESOURCE = {
         PREVIOUS_MONTH: `Get previous month`,
         NEXT_MONTH: `Get next month`,
         IS_A_NEW_MONTH: `Get a new month`,
         NO_MONTH: `No month`,
         NO_YEAR: `No year`,
+
+        CLASS_NAME: {
+            HEADER: `c-date-picker__header`,
+            BODY: `c-date-picker__body`,
+            ARROW: `c-date-picker__arrow`,
+            IS_PREVIOUS: `is-previous`,
+            IS_NEXT: `is-next`,
+            MONTH_AND_YEAR: `c-date-picker__month-and-year`,
+            CURRENT_MONTH: `c-date-picker__current-month`,
+            CURRENT_YEAR: `c-date-picker__current-year`,
+            TABLE: `c-date-picker__table`,
+            TABLE_HEADER: `c-date-picker__table-header`,
+            TABLE_HEADER_ROW: `c-date-picker__table-header-row`,
+            DAY_NAME: `c-date-picker__day-name`,
+            TABLE_BODY: `c-date-picker__table-body`,
+            TABLE_BODY_ROW: `c-date-picker__table-body-row`,
+            DAY_NUM: `c-date-picker__day-num`,
+            DAY_BUTTON: `c-date-picker__day-button`,
+            DATE_PICKER: `c-date-picker`,
+            WRAPPER: `c-date-picker__wrapper`,
+            HIDE: `js-hide`,
+            SHOW: `js-show`,
+        },
+
+        ELEMENT_TYPE: {
+            BUTTON: `button`,
+        },
+
+        DAYS: [
+            `Sun`,
+            `Mon`,
+            `Tue`,
+            `Wes`,
+            `Thu`,
+            `Fri`,
+            `Sat`,
+        ],
+
+        MONTHS: [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
+        ]
     };
-
-    const ELEMENT_TYPE = {
-        BUTTON: `button`,
-    };
-
-    const DAY_NAME_ARRAY = [
-        `Sun`,
-        `Mon`,
-        `Tue`,
-        `Wes`,
-        `Thu`,
-        `Fri`,
-        `Sat`,
-    ];
-
-    const MONTHS = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-    ];
 
     class UIGenerator {
         constructor() {
@@ -69,7 +69,7 @@ const DatePicker = (function () {
         createContainer() {
             const container = UIOperation.createElement({
                 element: `div`,
-                className: CLASSES.DATE_PICKER,
+                className: RESOURCE.CLASS_NAME.DATE_PICKER,
                 id: `${this.currentGeneratedId}-container`,
             });
 
@@ -80,7 +80,7 @@ const DatePicker = (function () {
             const header = UIOperation.createElement(
                 {
                     element: `div`,
-                    className: CLASSES.HEADER,
+                    className: RESOURCE.CLASS_NAME.HEADER,
                     id: `${this.currentGeneratedId}-header`
                 }
             );
@@ -92,9 +92,9 @@ const DatePicker = (function () {
             const button = UIOperation.createElement(
                 {
                     element: `button`,
-                    className: `${CLASSES.ARROW} ${CLASSES.IS_PREVIOUS}`,
+                    className: `${RESOURCE.CLASS_NAME.ARROW} ${RESOURCE.CLASS_NAME.IS_PREVIOUS}`,
                     id: `${this.currentGeneratedId}-previous-button`,
-                    ariaLabel: STATIC_TEXT.PREVIOUS_MONTH,
+                    ariaLabel: RESOURCE.PREVIOUS_MONTH,
                 }
             );
 
@@ -105,7 +105,7 @@ const DatePicker = (function () {
             const monthAndYear = UIOperation.createElement(
                 {
                     element: `div`,
-                    className: CLASSES.MONTH_AND_YEAR,
+                    className: RESOURCE.CLASS_NAME.MONTH_AND_YEAR,
                 }
             );
 
@@ -116,7 +116,7 @@ const DatePicker = (function () {
             const currentMonth = UIOperation.createElement(
                 {
                     element: `span`,
-                    className: CLASSES.CURRENT_MONTH,
+                    className: RESOURCE.CLASS_NAME.CURRENT_MONTH,
                     id: `${this.currentGeneratedId}-current-month`,
                     text: month,
                 }
@@ -129,7 +129,7 @@ const DatePicker = (function () {
             const currentYear = UIOperation.createElement(
                 {
                     element: `span`,
-                    className: CLASSES.CURRENT_YEAR,
+                    className: RESOURCE.CLASS_NAME.CURRENT_YEAR,
                     id: `${this.currentGeneratedId}-current-year`,
                     text: year,
                 }
@@ -142,9 +142,9 @@ const DatePicker = (function () {
             const button = UIOperation.createElement(
                 {
                     element: `button`,
-                    className: `${CLASSES.ARROW} ${CLASSES.IS_NEXT}`,
+                    className: `${RESOURCE.CLASS_NAME.ARROW} ${RESOURCE.CLASS_NAME.IS_NEXT}`,
                     id: `${this.currentGeneratedId}-next-button`,
-                    ariaLabel: STATIC_TEXT.NEXT_MONTH,
+                    ariaLabel: RESOURCE.NEXT_MONTH,
                 }
             );
 
@@ -154,7 +154,7 @@ const DatePicker = (function () {
         createBody() {
             const body = UIOperation.createElement({
                 element: `div`,
-                className: CLASSES.BODY,
+                className: RESOURCE.CLASS_NAME.BODY,
                 id: `${this.currentGeneratedId}-body`,
             });
 
@@ -164,7 +164,7 @@ const DatePicker = (function () {
         createTable() {
             const table = UIOperation.createElement({
                 element: `table`,
-                className: CLASSES.TABLE,
+                className: RESOURCE.CLASS_NAME.TABLE,
                 id: `${this.currentGeneratedId}-table`,
             });
 
@@ -174,7 +174,7 @@ const DatePicker = (function () {
         createTableHeader() {
             const tableHeader = UIOperation.createElement({
                 element: `thead`,
-                className: CLASSES.TABLE_HEADER,
+                className: RESOURCE.CLASS_NAME.TABLE_HEADER,
                 id: `${this.currentGeneratedId}-table-header`,
             });
 
@@ -184,7 +184,7 @@ const DatePicker = (function () {
         createTableHeaderRow() {
             const row = UIOperation.createElement({
                 element: `tr`,
-                className: CLASSES.TABLE_HEADER,
+                className: RESOURCE.CLASS_NAME.TABLE_HEADER,
                 id: `${this.currentGeneratedId}-table-header-row`,
             });
 
@@ -194,7 +194,7 @@ const DatePicker = (function () {
         createTableHeaderHead() {
             const data = UIOperation.createElement({
                 element: `th`,
-                className: CLASSES.DAY_NAME,
+                className: RESOURCE.CLASS_NAME.DAY_NAME,
                 id: `${this.currentGeneratedId}-table-day-name`,
             });
 
@@ -204,7 +204,7 @@ const DatePicker = (function () {
         createTableBody() {
             const tableBody = UIOperation.createElement({
                 element: `tbody`,
-                className: CLASSES.TABLE_BODY,
+                className: RESOURCE.CLASS_NAME.TABLE_BODY,
                 id: `${this.currentGeneratedId}-table-body`,
             });
 
@@ -214,7 +214,7 @@ const DatePicker = (function () {
         createTableBodyRow() {
             const row = UIOperation.createElement({
                 element: `tr`,
-                className: CLASSES.TABLE_BODY_ROW,
+                className: RESOURCE.CLASS_NAME.TABLE_BODY_ROW,
                 id: `${this.currentGeneratedId}-table-row`,
             });
 
@@ -224,7 +224,7 @@ const DatePicker = (function () {
         createTableBodyRowData() {
             const data = UIOperation.createElement({
                 element: `td`,
-                className: CLASSES.DAY_NUM,
+                className: RESOURCE.CLASS_NAME.DAY_NUM,
                 id: `${this.currentGeneratedId}-table-day-num`,
             });
 
@@ -234,7 +234,7 @@ const DatePicker = (function () {
         createTableBodyRowDataButton(id) {
             const data = UIOperation.createElement({
                 element: `button`,
-                className: CLASSES.DAY_BUTTON,
+                className: RESOURCE.CLASS_NAME.DAY_BUTTON,
                 id: `${id}-day-button`,
                 ariaLabel: `${this.currentGeneratedId}-day-button`,
             });
@@ -264,7 +264,7 @@ const DatePicker = (function () {
 
         #initHeader() {
             const date = new Date();
-            const month = MONTHS[date.getMonth()];
+            const month = RESOURCE.MONTHS[date.getMonth()];
             const year = date.getFullYear();
 
             const header = this.uiGeneratorObj.createHeader();
@@ -297,9 +297,9 @@ const DatePicker = (function () {
 
             const tableBody = this.uiGeneratorObj.createTableBody();
 
-            for (let i = 0; i < DAY_NAME_ARRAY.length; i++) {
+            for (let i = 0; i < RESOURCE.DAYS.length; i++) {
                 const row = this.uiGeneratorObj.createTableHeaderHead();
-                row.textContent = DAY_NAME_ARRAY[i];
+                row.textContent = RESOURCE.DAYS[i];
 
                 tableHeaderRow.append(row);
             }
@@ -327,7 +327,7 @@ const DatePicker = (function () {
             html.textContent = text ?? ``;
 
             if (html instanceof HTMLButtonElement) {
-                html.type = ELEMENT_TYPE.BUTTON;
+                html.type = RESOURCE.ELEMENT_TYPE.BUTTON;
                 html.ariaLabel = ariaLabel;
             }
 
@@ -343,7 +343,7 @@ const DatePicker = (function () {
                 return;
             }
 
-            if (parent.querySelector(`.${CLASSES.DATE_PICKER}`)) {
+            if (parent.querySelector(`.${RESOURCE.CLASS_NAME.DATE_PICKER}`)) {
                 return;
             }
 
@@ -351,7 +351,7 @@ const DatePicker = (function () {
 
             const container = compositor.init();
 
-            parent.classList.add(CLASSES.WRAPPER);
+            parent.classList.add(RESOURCE.CLASS_NAME.WRAPPER);
 
             document.getElementById(clickableButtonId).insertAdjacentElement(`afterend`, container);
         }
