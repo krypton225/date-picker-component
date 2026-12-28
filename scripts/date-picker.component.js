@@ -1,35 +1,6 @@
 import { ID } from "./id-generator.js";
 
 const DatePicker = (function () {
-    class UIOperation {
-        static ELEMENT_TYPE = {
-            BUTTON: `button`,
-        };
-
-        static createElement(params) {
-            const { element, className, id, ariaLabel, text } = params;
-
-            if (element instanceof HTMLUnknownElement) {
-                throw new TypeError(`${element} is unknown HTML element.`);
-            }
-
-            const html = document.createElement(element);
-
-            html.id = id ?? ``;
-            html.className = className;
-            html.textContent = text ?? ``;
-
-            if (html instanceof HTMLButtonElement) {
-                html.type = this.ELEMENT_TYPE.BUTTON;
-                html.ariaLabel = ariaLabel;
-            }
-
-            return html;
-        }
-
-        static #getBestPositionToDraw() { }
-    }
-
     class UIGenerator {
         CLASSES = {
             HEADER: `c-date-picker__header`,
@@ -341,13 +312,58 @@ const DatePicker = (function () {
         }
     }
 
-    const x = new UICompositor({
-        clickableIconId: `icon`,
-        parentId: `parent`,
-        inputId: `input`,
-    });
+    class UIOperation {
+        static CLASSES = {
+            WRAPPER: `c-date-picker__wrapper`,
+        };
 
-    console.log(x.init());
+        static ELEMENT_TYPE = {
+            BUTTON: `button`,
+        };
+
+        static createElement(params) {
+            const { element, className, id, ariaLabel, text } = params;
+
+            if (element instanceof HTMLUnknownElement) {
+                throw new TypeError(`${element} is unknown HTML element.`);
+            }
+
+            const html = document.createElement(element);
+
+            html.id = id ?? ``;
+            html.className = className;
+            html.textContent = text ?? ``;
+
+            if (html instanceof HTMLButtonElement) {
+                html.type = this.ELEMENT_TYPE.BUTTON;
+                html.ariaLabel = ariaLabel;
+            }
+
+            return html;
+        }
+
+        static injectToDOM(params) {
+            const { parentID, clickableButtonId, } = params;
+
+            const compositor = new UICompositor({
+                parentId: parentID,
+                clickableIconId: clickableButtonId,
+                // this.inputId: inputId,
+            });
+
+            const container = compositor.init();
+
+            const parent = document.getElementById(parentID);
+
+            if (parent) {
+                parent.classList.add(`c-date-picker__wrapper`);
+
+                document.getElementById(clickableButtonId).insertAdjacentElement(`afterend`, container);
+            }
+        }
+
+        static #getBestPositionToDraw() { }
+    }
 
     class Core {
 
