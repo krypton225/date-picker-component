@@ -367,6 +367,23 @@ const DatePicker = (function () {
         static #getBestPositionToDraw() { }
     }
 
+    class UIEvents {
+        static chooseDayHandler(event) {
+            event.stopPropagation();
+
+            const target = event.target;
+            const tag = target.tagName.toLowerCase();
+
+            if (tag !== RESOURCE.ELEMENT_TYPE.BUTTON) {
+                return;
+            }
+
+            const value = target.textContent;
+
+            return +value;
+        }
+    }
+
     return {
         init: UIOperation.injectToDOM,
     };
