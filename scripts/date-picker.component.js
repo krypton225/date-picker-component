@@ -240,11 +240,7 @@ const DatePicker = (function () {
     }
 
     class UICompositor {
-        constructor(params) {
-            this.clickableIconId = params.clickableIconId;
-            this.parentId = params.parentId;
-            this.inputId = params.inputId;
-
+        constructor() {
             this.uiGeneratorObj = new UIGenerator();
         }
 
@@ -346,9 +342,9 @@ const DatePicker = (function () {
         }
 
         static injectToDOM(params) {
-            const { parentID, clickableButtonId, } = params;
+            const { parentId, clickableButtonId, inputId } = params;
 
-            const parent = document.getElementById(parentID);
+            const parent = document.getElementById(parentId);
 
             if (!parent) {
                 return;
@@ -358,11 +354,7 @@ const DatePicker = (function () {
                 return;
             }
 
-            const compositor = new UICompositor({
-                parentId: parentID,
-                clickableIconId: clickableButtonId,
-                // this.inputId: inputId,
-            });
+            const compositor = new UICompositor();
 
             const container = compositor.init();
 
