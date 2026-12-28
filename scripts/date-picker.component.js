@@ -305,6 +305,7 @@ const DatePicker = (function () {
 
             monthAndYearContainer.append(
                 currentMonth,
+                ` - `,
                 currentYear,
             );
 
