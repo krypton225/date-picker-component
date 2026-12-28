@@ -7,7 +7,7 @@ const DatePicker = (function () {
         };
 
         static createElement(params) {
-            const { element, className, id, ariaLabel } = params;
+            const { element, className, id, ariaLabel, text } = params;
 
             if (element instanceof HTMLUnknownElement) {
                 throw new TypeError(`${element} is unknown HTML element.`);
@@ -17,6 +17,7 @@ const DatePicker = (function () {
 
             html.id = id ?? ``;
             html.className = className;
+            html.textContent = text ?? ``;
 
             if (html instanceof HTMLButtonElement) {
                 html.type = this.ELEMENT_TYPE.BUTTON;
@@ -53,6 +54,8 @@ const DatePicker = (function () {
             PREVIOUS_MONTH: `Get previous month`,
             NEXT_MONTH: `Get next month`,
             IS_A_NEW_MONTH: `Get a new month`,
+            NO_MONTH: `No month`,
+            NO_YEAR: `No year`,
         };
 
         ELEMENT_TYPE = {
@@ -67,6 +70,21 @@ const DatePicker = (function () {
             `Thu`,
             `Fri`,
             `Sat`,
+        ];
+
+        MONTHS = [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
         ];
 
         constructor() {
@@ -119,24 +137,26 @@ const DatePicker = (function () {
             return monthAndYear;
         }
 
-        createCurrentMonth() {
+        createCurrentMonth(month = this.STATIC_TEXT.NO_MONTH) {
             const currentMonth = UIOperation.createElement(
                 {
                     element: `span`,
                     className: this.CLASSES.CURRENT_MONTH,
                     id: `${this.currentGeneratedId}-current-month`,
+                    text: month,
                 }
             );
 
             return currentMonth;
         }
 
-        createCurrentYear() {
+        createCurrentYear(year = this.STATIC_TEXT.NO_YEAR) {
             const currentYear = UIOperation.createElement(
                 {
                     element: `span`,
                     className: this.CLASSES.CURRENT_YEAR,
                     id: `${this.currentGeneratedId}-current-year`,
+                    text: year,
                 }
             );
 
@@ -272,11 +292,15 @@ const DatePicker = (function () {
         }
 
         #initHeader() {
+            const date = new Date();
+            const month = this.uiGeneratorObj.MONTHS[date.getMonth()];
+            const year = date.getFullYear();
+
             const header = this.uiGeneratorObj.createHeader();
             const prevButton = this.uiGeneratorObj.createPreviousButton();
             const monthAndYearContainer = this.uiGeneratorObj.createMonthAndYear();
-            const currentMonth = this.uiGeneratorObj.createCurrentMonth();
-            const currentYear = this.uiGeneratorObj.createCurrentYear();
+            const currentMonth = this.uiGeneratorObj.createCurrentMonth(month);
+            const currentYear = this.uiGeneratorObj.createCurrentYear(year);
             const nextButton = this.uiGeneratorObj.createNextButton();
 
             monthAndYearContainer.append(
