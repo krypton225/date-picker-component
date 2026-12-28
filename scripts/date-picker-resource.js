@@ -1,6 +1,7 @@
 const RESOURCE = {
     PREVIOUS_MONTH: `Get previous month`,
     NEXT_MONTH: `Get next month`,
+    CLICK_TO_SELECT: `Click here to select a day`,
     IS_A_NEW_MONTH: `Get a new month`,
     NO_MONTH: `No month`,
     NO_YEAR: `No year`,
